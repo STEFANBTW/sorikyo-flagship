@@ -1,0 +1,44 @@
+# Phase 1 Completion Plan: Foundation & SEO
+
+## Overview
+This plan addresses the remaining gaps in Phase 1 (Foundation) as identified in the codebase audit. The objective is to make the site fully launch-ready from an SEO, metadata, and data-capture perspective.
+
+> [!IMPORTANT]
+> **User Review Required**
+> Please review this plan to ensure the proposed SEO keyword placements and metadata configurations align with your business strategy before we proceed to Phase 3 (Execution).
+
+## Open Questions
+- Do you have specific `opengraph-image.png` and `twitter-image.png` assets you would like to use, or should I generate placeholder cinematic/luxe assets using the `generate_image` tool?
+- Have you verified that the `leads` table exists in your Supabase project and has the correct columns (`name`, `email`, `company`, `url`, `project_type`, `budget_range`, `notes`)?
+
+## Architecture & PRD Traceability
+- **PRD Section 3.2 (SEO)**: Implementation of Open Graph tags and keyword targeting ("web design agency Nigeria", "website design Lagos").
+- **PRD Section 3.1.6 (Onboarding)**: Ensuring the lead capture form functions deterministically.
+
+## Proposed Changes
+
+### SEO & Marketing Pages
+
+#### [MODIFY] `src/app/(marketing)/page.tsx`
+- **Action**: Update the Hero section subtitle and/or About section to naturally incorporate the target SEO keywords ("web design agency Nigeria", "website design Lagos") without compromising the "ultra-premium global collective" brand voice.
+
+#### [MODIFY] `src/app/layout.tsx`
+- **Action**: Audit and enhance the root metadata to ensure absolute URLs are used for `metadataBase` (required for OG images to resolve correctly). Add detailed `openGraph` and `twitter` objects.
+
+#### [NEW] `src/app/opengraph-image.png` & `src/app/twitter-image.png`
+- **Action**: Create or place default social sharing images in the root of the app directory so Next.js automatically detects and serves them.
+
+### Data Capture & Verification
+
+#### [MODIFY] `src/app/(marketing)/onboarding/page.tsx`
+- **Action**: Add robust error handling to the Supabase `insert` call to ensure any schema mismatches with the `leads` table are explicitly caught and displayed to the user during testing.
+
+## Verification Plan
+
+### Automated/Code Verification
+- Ensure TypeScript compilation passes after metadata updates.
+- Verify `metadataBase` is correctly resolving in Next.js build.
+
+### Manual Verification
+- Test the onboarding form locally to ensure data persists to Supabase (or fails gracefully with a clear schema error).
+- Review the HTML `<head>` output to confirm Open Graph and Twitter tags are rendering correctly.

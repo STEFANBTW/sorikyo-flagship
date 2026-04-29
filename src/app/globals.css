@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #0A1628;
+  --color-brand-blue: #1B6CA8;
+  --color-brand-sky: #4DA8DA;
+  --color-brand-ice: #A8D8EA;
+  --color-brand-ghost: #E8F4FD;
+  --color-brand-teal: #0D9488;
+  --color-brand-ink: #1A2B3C;
+  --color-brand-muted: #5A7A94;
+  
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --background: 216 60% 10%; /* Navy Anchor #0A1628 roughly */
+  --foreground: 0 0% 98%;
+  --card: 216 60% 12%;
+  --card-foreground: 0 0% 98%;
+  --primary: 206 72% 38%; /* Brand Blue #1B6CA8 */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 201 64% 58%; /* Sky Blue #4DA8DA */
+  --secondary-foreground: 0 0% 98%;
+  --muted: 212 24% 46%; /* Muted #5A7A94 */
+  --muted-foreground: 212 24% 70%;
+  --accent: 206 72% 38%;
+  --accent-foreground: 0 0% 98%;
+  --border: 216 20% 20%;
+  --input: 216 20% 20%;
+  --ring: 206 72% 38%;
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 10, 22, 40;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: #000;
+  color: #fafafa;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f97316;
+}
+
+/* Typography utilities */
+.text-foreground { color: hsl(var(--foreground)); }
+.bg-background { background-color: hsl(var(--background)); }
+.border-border { border-color: hsl(var(--border)); }
+
+/* Prose overrides for dark mode */  
+.prose-invert p {
+  color: #a1a1aa;
+}
+.prose-invert h2 {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+.prose-invert ul {
+  padding-left: 1.5rem;
+  list-style-type: disc;
+  color: #a1a1aa;
+}
+.prose-invert li {
+  margin-bottom: 0.5rem;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(249, 115, 22, 0.3);
+  color: #fff;
+}
