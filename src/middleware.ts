@@ -109,10 +109,13 @@ export default async function proxy(request: NextRequest) {
       return NextResponse.redirect(loginUrl)
     }
 
-    // Rewrite portal.sorikyo.com/anything to /app/(portal)/anything
+    // Rewrite portal.sorikyo.com/anything to /anything
     // But don't rewrite if it's an API route or static file
     if (!url.pathname.startsWith('/api') && !url.pathname.includes('.')) {
-      return NextResponse.rewrite(new URL(`/(portal)${url.pathname === '/' ? '/dashboard' : url.pathname}`, request.url))
+      if (url.pathname === '/') {
+        return NextResponse.rewrite(new URL('/dashboard', request.url))
+      }
+      return supabaseResponse
     }
   } else {
     // Administrative Guard
@@ -138,7 +141,6 @@ export default async function proxy(request: NextRequest) {
       return supabaseResponse
     } else {
        // Standard Marketing Domain Routing
-       // Rewrite sorikyo.com/anything to /app/(marketing)/anything
        if (!url.pathname.startsWith('/api') && !url.pathname.includes('.')) {
           
           // 4. Geo-IP Currency Detection (Only run on marketing pages)
@@ -152,18 +154,7 @@ export default async function proxy(request: NextRequest) {
           
           supabaseResponse.cookies.set('NEXT_PUBLIC_CURRENCY', currency, { maxAge: 60 * 60 * 24 * 30 }) // Set for 30 days
           
-          // Apply rewrite
-          const rewriteUrl = new URL(`/(marketing)${url.pathname}`, request.url)
-          rewriteUrl.searchParams.forEach((val, key) => rewriteUrl.searchParams.delete(key)) // Clean up search params to prevent cache bursting if not needed
-          
-          // Return the specific rewrite, ensuring cookies are attached
-          const finalResponse = NextResponse.rewrite(rewriteUrl)
-          // Copy cookies from supabaseResponse to finalResponse
-          supabaseResponse.cookies.getAll().forEach(cookie => {
-             finalResponse.cookies.set(cookie.name, cookie.value)
-          })
-          
-          return finalResponse
+          return supabaseResponse
        }
     }
   }
