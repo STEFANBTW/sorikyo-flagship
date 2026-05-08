@@ -1,14 +1,16 @@
+"use client"
+
 import * as React from "react"
-import { cn, formatCurrency } from "@/lib/utils"
+import { cn } from "@/lib/utils"
 import { Button } from "./Button"
 import { Badge } from "./Badge"
 import { Check } from "lucide-react"
+import { useCurrency } from "@/lib/context/CurrencyContext"
 
 interface PricingCardProps extends React.HTMLAttributes<HTMLDivElement> {
   tier: {
     name: string
-    price: number
-    currency: string
+    priceNGN: number
     features: string[]
     recommended?: boolean
   }
@@ -16,6 +18,8 @@ interface PricingCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export function PricingCard({ tier, className, onSelect, ...props }: PricingCardProps) {
+  const { formatPrice, ratesLoading } = useCurrency()
+
   return (
     <div
       className={cn(
@@ -37,8 +41,12 @@ export function PricingCard({ tier, className, onSelect, ...props }: PricingCard
       <div className="mb-6">
         <h3 className="text-xl font-bold">{tier.name}</h3>
         <div className="mt-4 flex items-baseline text-4xl font-extrabold">
-          {formatCurrency(tier.price, tier.currency)}
-          <span className="ml-1 text-xl font-medium text-muted-foreground">/mo</span>
+          {ratesLoading ? (
+            <span className="text-muted-foreground text-3xl animate-pulse">Loading...</span>
+          ) : (
+            formatPrice(tier.priceNGN)
+          )}
+          <span className="ml-2 text-lg font-medium text-muted-foreground whitespace-nowrap">/ project</span>
         </div>
       </div>
 
@@ -56,7 +64,7 @@ export function PricingCard({ tier, className, onSelect, ...props }: PricingCard
         className="w-full"
         onClick={onSelect}
       >
-        Get Started
+        Start Project
       </Button>
     </div>
   )

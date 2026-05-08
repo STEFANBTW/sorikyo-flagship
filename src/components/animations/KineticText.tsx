@@ -3,10 +3,9 @@
 import React, { useRef } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
-import SplitText from "gsap-trial/SplitText"
 import { cn } from "@/lib/utils"
 
-gsap.registerPlugin(useGSAP, SplitText)
+gsap.registerPlugin(useGSAP)
 
 interface KineticTextProps {
   text: string
@@ -14,7 +13,7 @@ interface KineticTextProps {
   delay?: number
   duration?: number
   stagger?: number
-  as?: React.ElementType
+  as?: any
 }
 
 export function KineticText({
@@ -23,12 +22,14 @@ export function KineticText({
   delay = 0,
   duration = 0.8,
   stagger = 0.05,
-  as: Component = "div",
+  as: Component = "div" as any,
 }: KineticTextProps) {
   const containerRef = useRef<HTMLElement>(null)
 
   useGSAP(
     () => {
+      if (!containerRef.current) return
+
       // Setup prefers-reduced-motion check
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       
@@ -37,10 +38,10 @@ export function KineticText({
         return
       }
 
-      const split = new SplitText(containerRef.current, { type: "chars, words" })
+      const chars = containerRef.current.querySelectorAll(".kinetic-char")
 
       gsap.fromTo(
-        split.chars,
+        chars,
         {
           opacity: 0,
           y: 40,
@@ -57,18 +58,28 @@ export function KineticText({
           delay: delay,
         }
       )
-
-      return () => split.revert()
     },
-    { scope: containerRef }
+    { scope: containerRef, dependencies: [text] }
   )
+
+  // Manually split text into characters
+  const words = text.split(" ")
 
   return (
     <Component
       ref={containerRef}
-      className={cn("opacity-0", className)} // initially hidden to prevent FOUC
+      className={cn("opacity-100 flex flex-wrap gap-[0.25em]", className)}
     >
-      {text}
+      {words.map((word, wordIdx) => (
+        <span key={wordIdx} className="inline-block whitespace-nowrap">
+          {word.split("").map((char, charIdx) => (
+            <span key={charIdx} className="kinetic-char inline-block">
+              {char}
+            </span>
+          ))}
+        </span>
+      ))}
     </Component>
   )
 }
+

@@ -1,11 +1,15 @@
-"use client"
-
+import { Metadata } from 'next'
 import { ScrollReveal } from "@/components/animations/ScrollReveal"
 import { KineticText } from "@/components/animations/KineticText"
 import { PricingCard } from "@/components/ui/PricingCard"
 import { Button } from "@/components/ui/Button"
 import Link from "next/link"
 import { Monitor, Layers, ShoppingBag, Database, Search } from "lucide-react"
+
+export const metadata: Metadata = {
+  title: 'Services & Pricing',
+  description: 'SoriKyo Systems offers premium web engineering services — Digital OS, WebGL Experiences, Headless Commerce, and more. Transparent 3-tier pricing.',
+}
 
 export default function ServicesPage() {
   const services = [
@@ -39,21 +43,18 @@ export default function ServicesPage() {
   const pricingTiers = [
     {
       name: "Starter",
-      price: 1500,
-      currency: "USD",
+      priceNGN: 2400000,
       features: ["Custom Landing Page", "Headless CMS Setup", "Basic Analytics", "1 Month Support"],
     },
     {
       name: "Pro",
-      price: 4500,
-      currency: "USD",
+      priceNGN: 7200000,
       recommended: true,
       features: ["Full Web Application", "Authentication & DB", "Advanced Animations", "E-commerce Integration"],
     },
     {
       name: "Enterprise",
-      price: 10000,
-      currency: "USD",
+      priceNGN: 16000000,
       features: ["Custom Infrastructure", "Dedicated Team", "SLA & 24/7 Support", "White-label Solutions"],
     }
   ]

@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
+import { sendDesignSubmissionEmail } from "@/lib/emails"
 
 export async function createDesignSubmission(formData: FormData) {
   const projectId = formData.get("projectId") as string
@@ -27,12 +28,22 @@ export async function createDesignSubmission(formData: FormData) {
     status: 'pending_review'
   })
 
-  if (error) {
-    throw new Error(error.message)
+  if (error) throw new Error(error.message)
+
+  // Trigger Email Notification
+  const { data: project } = await supabase
+    .from("projects")
+    .select("client:profiles!projects_client_id_fkey (full_name, email)")
+    .eq("id", projectId)
+    .single() as any
+
+  if (project?.client?.email) {
+    await sendDesignSubmissionEmail(project.client.email, project.client.full_name, title)
   }
 
   revalidatePath("/admin/design-submissions")
 }
+
 
 export async function updateDesignStatus(submissionId: string, status: string, feedback?: string) {
   const supabase = await createClient()

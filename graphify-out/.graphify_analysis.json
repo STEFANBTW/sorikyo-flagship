@@ -1,0 +1,621 @@
+{
+  "communities": {
+    "0": [
+      "actions_admin_convertleadtoproject",
+      "actions_admin_toggleprojectstatus",
+      "actions_milestones_createmilestone",
+      "actions_milestones_deletemilestone",
+      "actions_milestones_reordermilestones",
+      "actions_milestones_updatemilestone",
+      "actions_phases_createprojectphase",
+      "actions_phases_updatephasestatus",
+      "actions_settings_updateprofilesettings",
+      "admin_layout_adminlayout",
+      "app_sitemap_sitemap",
+      "callback_route_get",
+      "new_page_newinvoicepage",
+      "portal_fileactions_fileactions",
+      "portal_layout_portallayout",
+      "projectid_page_adminprojectchatpage",
+      "projectid_page_adminprojectdetailpage",
+      "settings_page_settingspage",
+      "slug_page_generatestaticparams",
+      "src_app_actions_admin_ts",
+      "src_app_actions_milestones_ts",
+      "src_app_actions_phases_ts",
+      "src_app_actions_settings_ts",
+      "src_app_admin_invoices_new_page_tsx",
+      "src_app_admin_layout_tsx",
+      "src_app_admin_messages_projectid_page_tsx",
+      "src_app_admin_projects_projectid_page_tsx",
+      "src_app_auth_callback_route_ts",
+      "src_app_marketing_portfolio_slug_page_tsx",
+      "src_app_portal_dashboard_settings_page_tsx",
+      "src_app_portal_layout_tsx",
+      "src_app_sitemap_ts",
+      "src_components_portal_fileactions_tsx",
+      "src_lib_supabase_server_ts",
+      "supabase_server_createclient"
+    ],
+    "1": [
+      "changelog_admin_command_centre",
+      "changelog_auth_email_password",
+      "changelog_currency_system",
+      "changelog_database_schema",
+      "changelog_design_system",
+      "changelog_email_notifications",
+      "changelog_file_system",
+      "changelog_gsap_animations",
+      "changelog_invoice_system",
+      "changelog_messaging_system",
+      "changelog_milestone_manager",
+      "changelog_phase1_foundation",
+      "changelog_phase2_dashboards",
+      "changelog_portfolio_cms",
+      "changelog_seo",
+      "changelog_sorikyo_master",
+      "image_opengraph_png",
+      "image_twitter_png",
+      "impl_plan_p0_chat_widget",
+      "impl_plan_p0_milestones_schema",
+      "impl_plan_p1_admin_centre",
+      "impl_plan_p1_currency",
+      "impl_plan_p1_home_sections",
+      "impl_plan_p1_invoice_detail",
+      "impl_plan_p1_kanban",
+      "impl_plan_p2_contract_tab",
+      "impl_plan_sorikyo_final",
+      "task203_spec_admin_messaging",
+      "task203_spec_dashboard_gaps",
+      "task203_spec_deliverables_upload",
+      "task203_spec_email_wiring",
+      "task203_spec_milestone_manager"
+    ],
+    "2": [
+      "actions_designs_createdesignsubmission",
+      "actions_designs_updatedesignstatus",
+      "actions_onboarding_submitonboarding",
+      "designs_page_async",
+      "lib_emails_sendadminnotificationemail",
+      "lib_emails_senddesignsubmissionemail",
+      "lib_emails_sendnewmessageemail",
+      "lib_emails_sendprojectstatusemail",
+      "onboarding_page_handlesubmit",
+      "src_app_actions_designs_ts",
+      "src_app_actions_onboarding_ts",
+      "src_app_marketing_onboarding_page_tsx",
+      "src_app_portal_dashboard_designs_page_tsx",
+      "src_lib_emails_ts"
+    ],
+    "3": [
+      "actions_invoices_createinvoice",
+      "admin_newinvoiceform_handleaddlineitem",
+      "admin_newinvoiceform_handlelineitemchange",
+      "admin_newinvoiceform_handleremovelineitem",
+      "admin_newinvoiceform_handlesubmit",
+      "lib_emails_sendinvoicenotificationemail",
+      "src_app_actions_invoices_ts",
+      "src_components_admin_newinvoiceform_tsx"
+    ],
+    "4": [
+      "id_page_addfeature",
+      "id_page_fetchtier",
+      "id_page_handlesave",
+      "id_page_removefeature",
+      "id_page_updatefeature",
+      "src_app_admin_pricing_editor_id_page_tsx"
+    ],
+    "5": [
+      "actions_messages_sendmessage",
+      "portal_chatwidget_fetchmessages",
+      "portal_chatwidget_handlesend",
+      "portal_chatwidget_scrolltobottom",
+      "src_app_actions_messages_ts",
+      "src_components_portal_chatwidget_tsx"
+    ],
+    "6": [
+      "actions_projects_updateprojectstatus",
+      "actions_projects_updateprojecttimeline",
+      "admin_kanbanboard_ondragend",
+      "src_app_actions_projects_ts",
+      "src_components_admin_kanbanboard_tsx"
+    ],
+    "7": [
+      "admin_milestonemanager_handleadd",
+      "admin_milestonemanager_handledelete",
+      "admin_milestonemanager_handlestatuschange",
+      "admin_milestonemanager_handletitleupdate",
+      "src_components_admin_milestonemanager_tsx"
+    ],
+    "8": [
+      "lib_currency_convertfromngn",
+      "lib_currency_fetchexchangerates",
+      "lib_currency_formatcurrency",
+      "src_lib_currency_ts"
+    ],
+    "9": [
+      "lib_utils_cn",
+      "lib_utils_fetcher",
+      "lib_utils_formatcurrency",
+      "src_lib_utils_ts"
+    ],
+    "10": [
+      "agents_nextjs_agent_rules",
+      "readme_development_server",
+      "readme_nextjs_project",
+      "readme_vercel_deployment"
+    ],
+    "11": [
+      "src_components_webgl_herocanvas_tsx",
+      "webgl_herocanvas_herocanvas",
+      "webgl_herocanvas_starfield"
+    ],
+    "12": [
+      "context_currencycontext_currencyprovider",
+      "context_currencycontext_usecurrency",
+      "src_lib_context_currencycontext_tsx"
+    ],
+    "13": [
+      "src_middleware_middleware",
+      "src_middleware_ts"
+    ],
+    "14": [
+      "app_layout_rootlayout",
+      "src_app_layout_tsx"
+    ],
+    "15": [
+      "app_robots_robots",
+      "src_app_robots_ts"
+    ],
+    "16": [
+      "new_page_handlesubmit",
+      "src_app_admin_portfolio_manager_new_page_tsx"
+    ],
+    "17": [
+      "marketing_layout_marketinglayout",
+      "src_app_marketing_layout_tsx"
+    ],
+    "18": [
+      "privacy_policy_page_privacypolicy",
+      "src_app_marketing_legal_privacy_policy_page_tsx"
+    ],
+    "19": [
+      "src_app_marketing_legal_terms_of_service_page_tsx",
+      "terms_of_service_page_termsofservice"
+    ],
+    "20": [
+      "dashboard_page_formatactivity",
+      "src_app_portal_dashboard_page_tsx"
+    ],
+    "21": [
+      "forgot_password_page_handlereset",
+      "src_app_portal_forgot_password_page_tsx"
+    ],
+    "22": [
+      "login_page_handlelogin",
+      "src_app_portal_login_page_tsx"
+    ],
+    "23": [
+      "reset_password_page_handlereset",
+      "src_app_portal_reset_password_page_tsx"
+    ],
+    "24": [
+      "send_route_post",
+      "src_app_api_emails_send_route_ts"
+    ],
+    "25": [
+      "components_footer_footer",
+      "src_components_footer_tsx"
+    ],
+    "26": [
+      "admin_revenuecharts_formatngn",
+      "src_components_admin_revenuecharts_tsx"
+    ],
+    "27": [
+      "analytics_ga4provider_ga4provider",
+      "src_components_analytics_ga4provider_tsx"
+    ],
+    "28": [
+      "animations_customcursor_customcursor",
+      "src_components_animations_customcursor_tsx"
+    ],
+    "29": [
+      "animations_kinetictext_kinetictext",
+      "src_components_animations_kinetictext_tsx"
+    ],
+    "30": [
+      "animations_magnetic_magnetic",
+      "src_components_animations_magnetic_tsx"
+    ],
+    "31": [
+      "animations_scrollreveal_scrollreveal",
+      "src_components_animations_scrollreveal_tsx"
+    ],
+    "32": [
+      "marketing_processstrip_processstrip",
+      "src_components_marketing_processstrip_tsx"
+    ],
+    "33": [
+      "marketing_socialproofticker_socialproofticker",
+      "src_components_marketing_socialproofticker_tsx"
+    ],
+    "34": [
+      "marketing_statsbar_statcard",
+      "src_components_marketing_statsbar_tsx"
+    ],
+    "35": [
+      "portal_fileupload_handleupload",
+      "src_components_portal_fileupload_tsx"
+    ],
+    "36": [
+      "portal_invoicepdfdownload_invoicepdfdownload",
+      "src_components_portal_invoicepdfdownload_tsx"
+    ],
+    "37": [
+      "src_components_ui_badge_tsx",
+      "ui_badge_badge"
+    ],
+    "38": [
+      "src_components_ui_cookiebanner_tsx",
+      "ui_cookiebanner_cookiebanner"
+    ],
+    "39": [
+      "src_components_ui_currencyselector_tsx",
+      "ui_currencyselector_handler"
+    ],
+    "40": [
+      "lib_animations_initgsap",
+      "src_lib_animations_ts"
+    ],
+    "41": [
+      "src_lib_supabase_client_ts",
+      "supabase_client_createclient"
+    ],
+    "42": [
+      "eslint_config_mjs"
+    ],
+    "43": [
+      "next_env_d_ts"
+    ],
+    "44": [
+      "next_config_ts"
+    ],
+    "45": [
+      "playwright_config_ts"
+    ],
+    "46": [
+      "postcss_config_mjs"
+    ],
+    "47": [
+      "src_global_d_ts"
+    ],
+    "48": [
+      "src_app_opengraph_image_tsx"
+    ],
+    "49": [
+      "src_app_admin_page_tsx"
+    ],
+    "50": [
+      "src_app_admin_client_manager_page_tsx"
+    ],
+    "51": [
+      "src_app_admin_design_submissions_page_tsx"
+    ],
+    "52": [
+      "src_app_admin_invoices_page_tsx"
+    ],
+    "53": [
+      "src_app_admin_messages_page_tsx"
+    ],
+    "54": [
+      "src_app_admin_portfolio_manager_page_tsx"
+    ],
+    "55": [
+      "src_app_admin_pricing_editor_page_tsx"
+    ],
+    "56": [
+      "src_app_admin_projects_page_tsx"
+    ],
+    "57": [
+      "src_app_admin_projects_projectid_files_page_tsx"
+    ],
+    "58": [
+      "src_app_marketing_page_tsx"
+    ],
+    "59": [
+      "src_app_marketing_about_page_tsx"
+    ],
+    "60": [
+      "src_app_marketing_architecture_page_tsx"
+    ],
+    "61": [
+      "src_app_marketing_portfolio_page_tsx"
+    ],
+    "62": [
+      "src_app_marketing_services_page_tsx"
+    ],
+    "63": [
+      "src_app_portal_dashboard_assets_page_tsx"
+    ],
+    "64": [
+      "src_app_portal_dashboard_billing_page_tsx"
+    ],
+    "65": [
+      "src_app_portal_dashboard_billing_invoiceid_page_tsx"
+    ],
+    "66": [
+      "src_app_portal_dashboard_messages_page_tsx"
+    ],
+    "67": [
+      "src_components_marketingnav_tsx"
+    ],
+    "68": [
+      "src_components_emails_welcomeemail_tsx"
+    ],
+    "69": [
+      "src_components_marketing_ctabanner_tsx"
+    ],
+    "70": [
+      "src_components_marketing_testimonials_tsx"
+    ],
+    "71": [
+      "src_components_ui_button_tsx"
+    ],
+    "72": [
+      "src_components_ui_input_tsx"
+    ],
+    "73": [
+      "src_components_ui_modal_tsx"
+    ],
+    "74": [
+      "src_components_ui_pricingcard_tsx"
+    ],
+    "75": [
+      "src_lib_store_onboarding_ts"
+    ],
+    "76": [
+      "image_file_svg"
+    ],
+    "77": [
+      "image_globe_svg"
+    ],
+    "78": [
+      "image_next_svg"
+    ],
+    "79": [
+      "image_vercel_svg"
+    ],
+    "80": [
+      "image_window_svg"
+    ]
+  },
+  "cohesion": {
+    "0": 0.07,
+    "1": 0.08,
+    "2": 0.14,
+    "3": 0.25,
+    "4": 0.33,
+    "5": 0.4,
+    "6": 0.4,
+    "7": 0.4,
+    "8": 0.5,
+    "9": 0.5,
+    "10": 0.5,
+    "11": 0.67,
+    "12": 0.67,
+    "13": 1.0,
+    "14": 1.0,
+    "15": 1.0,
+    "16": 1.0,
+    "17": 1.0,
+    "18": 1.0,
+    "19": 1.0,
+    "20": 1.0,
+    "21": 1.0,
+    "22": 1.0,
+    "23": 1.0,
+    "24": 1.0,
+    "25": 1.0,
+    "26": 1.0,
+    "27": 1.0,
+    "28": 1.0,
+    "29": 1.0,
+    "30": 1.0,
+    "31": 1.0,
+    "32": 1.0,
+    "33": 1.0,
+    "34": 1.0,
+    "35": 1.0,
+    "36": 1.0,
+    "37": 1.0,
+    "38": 1.0,
+    "39": 1.0,
+    "40": 1.0,
+    "41": 1.0,
+    "42": 1.0,
+    "43": 1.0,
+    "44": 1.0,
+    "45": 1.0,
+    "46": 1.0,
+    "47": 1.0,
+    "48": 1.0,
+    "49": 1.0,
+    "50": 1.0,
+    "51": 1.0,
+    "52": 1.0,
+    "53": 1.0,
+    "54": 1.0,
+    "55": 1.0,
+    "56": 1.0,
+    "57": 1.0,
+    "58": 1.0,
+    "59": 1.0,
+    "60": 1.0,
+    "61": 1.0,
+    "62": 1.0,
+    "63": 1.0,
+    "64": 1.0,
+    "65": 1.0,
+    "66": 1.0,
+    "67": 1.0,
+    "68": 1.0,
+    "69": 1.0,
+    "70": 1.0,
+    "71": 1.0,
+    "72": 1.0,
+    "73": 1.0,
+    "74": 1.0,
+    "75": 1.0,
+    "76": 1.0,
+    "77": 1.0,
+    "78": 1.0,
+    "79": 1.0,
+    "80": 1.0
+  },
+  "gods": [
+    {
+      "id": "supabase_server_createclient",
+      "label": "createClient()",
+      "degree": 27
+    },
+    {
+      "id": "changelog_sorikyo_master",
+      "label": "SoriKyo Master Changelog",
+      "degree": 15
+    },
+    {
+      "id": "impl_plan_sorikyo_final",
+      "label": "SoriKyo Final Implementation Plan",
+      "degree": 8
+    },
+    {
+      "id": "actions_invoices_createinvoice",
+      "label": "createInvoice()",
+      "degree": 4
+    },
+    {
+      "id": "actions_messages_sendmessage",
+      "label": "sendMessage()",
+      "degree": 4
+    },
+    {
+      "id": "actions_onboarding_submitonboarding",
+      "label": "submitOnboarding()",
+      "degree": 4
+    },
+    {
+      "id": "changelog_messaging_system",
+      "label": "Real-time Messaging System (ChatWidget)",
+      "degree": 4
+    },
+    {
+      "id": "changelog_email_notifications",
+      "label": "Email Notification Library (Resend)",
+      "degree": 4
+    },
+    {
+      "id": "task203_spec_dashboard_gaps",
+      "label": "TASK-203 Spec: Dashboard Gaps & Email Wiring",
+      "degree": 4
+    },
+    {
+      "id": "actions_designs_createdesignsubmission",
+      "label": "createDesignSubmission()",
+      "degree": 3
+    }
+  ],
+  "surprises": [
+    {
+      "source": "updateProjectTimeline()",
+      "target": "createClient()",
+      "source_files": [
+        "src\\app\\actions\\projects.ts",
+        "src\\lib\\supabase\\server.ts"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; bridges separate communities; peripheral node `updateProjectTimeline()` unexpectedly reaches hub `createClient()`"
+    },
+    {
+      "source": "Real-time Messaging System (ChatWidget)",
+      "target": "Admin Messaging Thread Requirement",
+      "source_files": [
+        "changelog/CHANGELOG.md",
+        "completeion plan/TASK-203-SPEC.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "semantically_similar_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; semantically similar concepts with no structural link"
+    },
+    {
+      "source": "Email Notification Library (Resend)",
+      "target": "Email Notification Wiring Requirement",
+      "source_files": [
+        "changelog/CHANGELOG.md",
+        "completeion plan/TASK-203-SPEC.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "semantically_similar_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; semantically similar concepts with no structural link"
+    },
+    {
+      "source": "Milestone Manager Component",
+      "target": "Milestone Manager Requirement",
+      "source_files": [
+        "changelog/CHANGELOG.md",
+        "completeion plan/TASK-203-SPEC.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "semantically_similar_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; semantically similar concepts with no structural link"
+    },
+    {
+      "source": "sitemap()",
+      "target": "createClient()",
+      "source_files": [
+        "src\\app\\sitemap.ts",
+        "src\\lib\\supabase\\server.ts"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; peripheral node `sitemap()` unexpectedly reaches hub `createClient()`"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `createClient()` connect `Community 0` to `Community 2`, `Community 3`, `Community 5`, `Community 6`?",
+      "why": "High betweenness centrality (0.080) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `createInvoice()` connect `Community 3` to `Community 0`?",
+      "why": "High betweenness centrality (0.018) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `sendMessage()` connect `Community 5` to `Community 0`, `Community 2`?",
+      "why": "High betweenness centrality (0.015) - this node is a cross-community bridge."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 26 inferred relationships involving `createClient()` (e.g. with `sitemap()` and `AdminLayout()`) actually correct?",
+      "why": "`createClient()` has 26 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 3 inferred relationships involving `createInvoice()` (e.g. with `createClient()` and `sendInvoiceNotificationEmail()`) actually correct?",
+      "why": "`createInvoice()` has 3 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 3 inferred relationships involving `sendMessage()` (e.g. with `createClient()` and `sendNewMessageEmail()`) actually correct?",
+      "why": "`sendMessage()` has 3 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Development Server Setup`, `Vercel Deployment`, `Next.js Agent Rules (Breaking Changes Warning)` to the rest of the system?",
+      "why": "15 weakly-connected nodes found - possible documentation gaps or missing edges."
+    }
+  ]
+}

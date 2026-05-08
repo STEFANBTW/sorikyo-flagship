@@ -7,15 +7,7 @@ import Image from "next/image"
 
 export const revalidate = 3600
 
-export async function generateStaticParams() {
-  const supabase = await createClient()
-  const { data: cases } = await supabase
-    .from("portfolio_cases")
-    .select("slug")
-    .eq("published", true)
-
-  return cases?.map((c) => ({ slug: c.slug })) || []
-}
+// Removed generateStaticParams because Supabase SSR client requires cookies, which aren't available at build time.
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params

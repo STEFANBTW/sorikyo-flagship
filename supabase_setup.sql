@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS public.projects (
   lead_id UUID, -- References leads.id if applicable
   client_id UUID REFERENCES auth.users(id),
   name TEXT NOT NULL,
-  status TEXT DEFAULT 'active' CHECK (status IN ('active', 'completed', 'paused')),
+  status TEXT DEFAULT 'active' CHECK (status IN ('active', 'enquiry', 'in_progress', 'review', 'completed', 'paused', 'on_hold')),
   timeline_json JSONB DEFAULT '[]'::jsonb,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
@@ -276,3 +276,102 @@ CREATE POLICY "Admins can view and manage enquiries"
       WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
     )
   );
+
+-- 9. Milestones Table (Relational — replaces JSONB timeline_json approach)
+CREATE TABLE IF NOT EXISTS public.milestones (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  project_id UUID REFERENCES public.projects(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  description TEXT,
+  status TEXT DEFAULT 'todo' CHECK (status IN ('todo', 'in_progress', 'review', 'done')),
+  order_index INTEGER DEFAULT 0,
+  due_date TIMESTAMP WITH TIME ZONE,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+ALTER TABLE public.milestones ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Clients can view their project milestones"
+  ON public.milestones FOR SELECT
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.projects
+      WHERE projects.id = milestones.project_id AND projects.client_id = auth.uid()
+    )
+  );
+
+CREATE POLICY "Admins have full access to milestones"
+  ON public.milestones FOR ALL
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.profiles
+      WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+  );
+
+-- 10. Contracts Table (for Client Portal Contract tab)
+CREATE TABLE IF NOT EXISTS public.contracts (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  project_id UUID REFERENCES public.projects(id) ON DELETE CASCADE,
+  content TEXT NOT NULL,         -- HTML formatted contract text
+  signed_at TIMESTAMP WITH TIME ZONE,
+  version INTEGER DEFAULT 1,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+ALTER TABLE public.contracts ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Clients can view their own contracts"
+  ON public.contracts FOR SELECT
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.projects
+      WHERE projects.id = contracts.project_id AND projects.client_id = auth.uid()
+    )
+  );
+
+CREATE POLICY "Admins have full access to contracts"
+  ON public.contracts FOR ALL
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.profiles
+      WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+  );
+
+-- 11. Analytics Cache Table (for GA4 data caching in admin)
+CREATE TABLE IF NOT EXISTS public.analytics_cache (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  metric TEXT NOT NULL,
+  value JSONB NOT NULL,
+  period TEXT NOT NULL,          -- e.g. '7d', '30d', 'today'
+  fetched_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+ALTER TABLE public.analytics_cache ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Admins can manage analytics cache"
+  ON public.analytics_cache FOR ALL
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.profiles
+      WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+  );
+
+-- Schema patches for existing tables
+-- Add missing fields to invoices
+ALTER TABLE public.invoices
+  ADD COLUMN IF NOT EXISTS due_date TIMESTAMP WITH TIME ZONE,
+  ADD COLUMN IF NOT EXISTS line_items JSONB DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS invoice_number TEXT;
+
+-- Add missing fields to messages
+ALTER TABLE public.messages
+  ADD COLUMN IF NOT EXISTS receiver_id UUID REFERENCES auth.users(id),
+  ADD COLUMN IF NOT EXISTS is_read BOOLEAN DEFAULT false;
+
+-- Add missing fields to files
+ALTER TABLE public.files
+  ADD COLUMN IF NOT EXISTS category TEXT DEFAULT 'general',
+  ADD COLUMN IF NOT EXISTS version INTEGER DEFAULT 1;

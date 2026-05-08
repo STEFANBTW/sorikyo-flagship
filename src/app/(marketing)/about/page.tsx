@@ -1,8 +1,12 @@
-"use client"
-
+import { Metadata } from 'next'
 import { ScrollReveal } from "@/components/animations/ScrollReveal"
 import { KineticText } from "@/components/animations/KineticText"
 import { Shield, Zap, Target, Code, Cpu, Terminal } from "lucide-react"
+
+export const metadata: Metadata = {
+  title: 'About Us',
+  description: 'Learn about SoriKyo Systems — our origin story, core values, and the bleeding-edge technology stack we use to build the top 1% of the web.',
+}
 
 export default function AboutPage() {
   const values = [

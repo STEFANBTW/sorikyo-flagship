@@ -1,9 +1,52 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 
-export async function middleware(request: NextRequest) {
+// ---------------------------------------------------------------------------
+// Edge-compatible in-memory rate limiter
+// Resets on cold start — sufficient for Vercel free tier (frequent cold starts
+// are actually beneficial here). For production scale, swap with Upstash Redis.
+// ---------------------------------------------------------------------------
+const rateLimitStore = new Map<string, { count: number; resetAt: number }>()
+const RATE_LIMIT_REQUESTS = 15 // max requests per window
+const RATE_LIMIT_WINDOW_MS = 60_000 // 60 second window
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now()
+  const entry = rateLimitStore.get(ip)
+
+  if (!entry || now > entry.resetAt) {
+    rateLimitStore.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+    return false
+  }
+
+  if (entry.count >= RATE_LIMIT_REQUESTS) return true
+
+  entry.count++
+  return false
+}
+
+export default async function proxy(request: NextRequest) {
   const url = request.nextUrl
   const hostname = request.headers.get('host') || ''
+
+  // 0. Rate Limiting — protect sensitive POST endpoints
+  const isRateLimitedPath =
+    (url.pathname === '/login' || url.pathname.startsWith('/onboarding')) &&
+    request.method === 'POST'
+
+  if (isRateLimitedPath) {
+    const ip =
+      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+      request.headers.get('x-real-ip') ||
+      'unknown'
+
+    if (isRateLimited(ip)) {
+      return new NextResponse(
+        JSON.stringify({ error: 'Too many requests. Please wait a moment and try again.' }),
+        { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': '60' } }
+      )
+    }
+  }
   
   // 1. Determine Zone (Public Marketing vs Client Portal vs Admin)
   const isPortal = hostname.startsWith('portal.') || hostname.includes('-portal.')
@@ -75,7 +118,10 @@ export async function middleware(request: NextRequest) {
     // Administrative Guard
     if (isAdmin) {
       if (!user) {
-        return NextResponse.redirect(new URL('/(portal)/login', request.url))
+        // Redirect to login page (URL path, not route group path)
+        const loginUrl = new URL('/login', request.url)
+        loginUrl.searchParams.set('redirect_to', url.pathname)
+        return NextResponse.redirect(loginUrl)
       }
       
       const { data: profile } = await supabase
@@ -85,12 +131,11 @@ export async function middleware(request: NextRequest) {
         .single()
         
       if (profile?.role !== 'admin') {
-        return NextResponse.redirect(new URL('/', request.url)) // Or a 403 page
+        return NextResponse.redirect(new URL('/', request.url))
       }
       
-      if (!url.pathname.startsWith('/api') && !url.pathname.includes('.')) {
-         return NextResponse.rewrite(new URL(`/(admin)${url.pathname.replace('/admin', '') || '/'}`, request.url))
-      }
+      // Admin is verified — let Next.js handle the /admin/* routes directly
+      return supabaseResponse
     } else {
        // Standard Marketing Domain Routing
        // Rewrite sorikyo.com/anything to /app/(marketing)/anything
@@ -98,7 +143,7 @@ export async function middleware(request: NextRequest) {
           
           // 4. Geo-IP Currency Detection (Only run on marketing pages)
           // Default to USD if no country is detected
-          let country = request.geo?.country || request.headers.get('x-vercel-ip-country') || 'US'
+          let country = request.headers.get('x-vercel-ip-country') || 'US'
           let currency = 'USD'
           
           if (['NG'].includes(country)) currency = 'NGN'

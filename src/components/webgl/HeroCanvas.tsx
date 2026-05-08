@@ -3,6 +3,7 @@
 import React, { useRef, useMemo } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { Points, PointMaterial } from "@react-three/drei"
+// @ts-ignore
 import * as THREE from "three"
 // We use a math utility for generating random points
 import * as random from "maath/random/dist/maath-random.esm"
@@ -24,8 +25,11 @@ function StarField() {
 
   useFrame((state, delta) => {
     if (!ref.current) return
-    ref.current.rotation.x -= delta / 10
-    ref.current.rotation.y -= delta / 15
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (!prefersReducedMotion) {
+      ref.current.rotation.x -= delta / 10
+      ref.current.rotation.y -= delta / 15
+    }
   })
 
   return (

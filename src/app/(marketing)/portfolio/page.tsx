@@ -3,6 +3,13 @@ import { createClient } from "@/lib/supabase/server"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
+import { TiltCard } from "@/components/ui/TiltCard"
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Portfolio',
+  description: 'SoriKyo Systems portfolio — case studies of digital operating systems, commerce platforms, and immersive web applications engineered for global impact.',
+}
 
 export const revalidate = 3600 // ISR revalidate every hour
 
@@ -69,37 +76,39 @@ export default async function PortfolioPage({ searchParams }: { searchParams: Pr
           {cases && cases.length > 0 ? (
             cases.map((project, i) => (
               <ScrollReveal key={project.id} delay={i * 0.1}>
-                <Link href={`/portfolio/${project.slug}`} className="group block h-full">
-                  <div className="aspect-[4/3] rounded-2xl border border-border bg-card mb-6 overflow-hidden relative">
-                    {project.thumbnail_url ? (
-                      /* Using Image component for optimization */
-                      <Image 
-                        src={project.thumbnail_url} 
-                        alt={project.title}
-                        fill
-                        className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-brand-muted bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-card to-background">
-                        No image provided
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-brand-navy/20 group-hover:bg-transparent transition-colors duration-500" />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-medium text-brand-sky">{project.category}</p>
-                      <ArrowUpRight className="w-5 h-5 text-brand-muted group-hover:text-brand-ghost transition-colors group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <TiltCard>
+                  <Link href={`/portfolio/${project.slug}`} className="group block h-full">
+                    <div className="aspect-[4/3] rounded-2xl border border-border bg-card mb-6 overflow-hidden relative">
+                      {project.thumbnail_url ? (
+                        /* Using Image component for optimization */
+                        <Image 
+                          src={project.thumbnail_url} 
+                          alt={project.title}
+                          fill
+                          className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-brand-muted bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-card to-background">
+                          No image provided
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-brand-navy/20 group-hover:bg-transparent transition-colors duration-500" />
                     </div>
-                    <h2 className="text-2xl font-bold text-brand-ghost group-hover:text-brand-ice transition-colors">
-                      {project.title}
-                    </h2>
-                    <p className="text-brand-muted line-clamp-2">
-                      {project.summary}
-                    </p>
-                  </div>
-                </Link>
+                    
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <p className="text-sm font-medium text-brand-sky">{project.category}</p>
+                        <ArrowUpRight className="w-5 h-5 text-brand-muted group-hover:text-brand-ghost transition-colors group-hover:translate-x-1 group-hover:-translate-y-1" />
+                      </div>
+                      <h2 className="text-2xl font-bold text-brand-ghost group-hover:text-brand-ice transition-colors">
+                        {project.title}
+                      </h2>
+                      <p className="text-brand-muted line-clamp-2">
+                        {project.summary}
+                      </p>
+                    </div>
+                  </Link>
+                </TiltCard>
               </ScrollReveal>
             ))
           ) : (

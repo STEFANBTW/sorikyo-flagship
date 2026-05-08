@@ -1,8 +1,12 @@
-"use client"
-
+import { Metadata } from 'next'
 import { ScrollReveal } from "@/components/animations/ScrollReveal"
 import { KineticText } from "@/components/animations/KineticText"
 import { ArrowRight, Database, Globe, Lock, Server, Zap } from "lucide-react"
+
+export const metadata: Metadata = {
+  title: 'Architecture',
+  description: 'Explore the SoriKyo technology stack — edge delivery, WebGL interaction, PostgreSQL relational engine, and zero-trust authentication.',
+}
 
 export default function ArchitecturePage() {
   const tiers = [
